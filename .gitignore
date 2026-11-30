@@ -1,0 +1,9 @@
+# 데이터·피처 (용량이 커서 올리지 않음, 구조는 data/README.md 참고)
+data/*
+!data/README.md
+*.pkl
+
+# 환경
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
