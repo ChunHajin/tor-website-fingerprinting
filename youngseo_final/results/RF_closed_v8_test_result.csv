@@ -1,3 +1,0 @@
-﻿버전,분할,CV Accuracy,CV 표준편차,Test Accuracy
-RF-closed-v8-TEST,서브페이지 단위 (팀 Test),0.8000924805846585,0.020897134178237797,0.77
-RF-closed-v8-R-TEST,무작위 재분할 (seed 42),,,0.9439473684210526
