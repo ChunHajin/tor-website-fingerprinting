@@ -3,14 +3,33 @@
 
 ## File Overview
 
-| Part | Notebook | Description |
-|---|---|---|
-| Main | `data_feature_analysis.ipynb` | - Data analysis (EDA) <br>- Feature analysis: correlation / MI / RF importance |
-| Main | `feature_extraction.ipynb` | Feature extraction (222 features) |
-| Main | *(모델 팀 ipynb)* | *(모델 팀 코드 설명)* |
-| Extra | `data_analysis_extra.ipynb` | - Data analysis (EDA), feature design |
-| Extra | `feature_extraction_extra.ipynb` | Feature extraction (249 → 92 features) |
-| Extra | *(모델 팀 ipynb)* | *(모델 팀 코드 설명)* |
+```
+tor-website-fingerprinting/
+├── README.md
+├── .gitignore
+├── data/
+│   └── README.md
+├── features/
+│   ├── data_feature_analysis.ipynb
+│   └── feature_extraction.ipynb
+├── models/
+│   ├── svm/
+│   │   ├── closed.ipynb
+│   │   └── open.ipynb
+│   ├── random_forest/
+│   │   ├── closed.ipynb
+│   │   └── open.ipynb
+│   └── knn/
+│       ├── closed.ipynb
+│       └── open.ipynb
+└── extra_credit/
+          ├── data_analysis.ipynb
+          ├── feature_extraction.ipynb
+          ├── svm.ipynb
+          ├── random_forest.ipynb
+          ├── knn.ipynb
+          └── cnn.ipynb
+```
 
 ### Common Settings
 
