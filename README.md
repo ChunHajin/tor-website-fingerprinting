@@ -7,6 +7,7 @@
 tor-website-fingerprinting/
 ├── README.md
 ├── .gitignore
+├── data_load.py
 ├── data/
 │   └── README.md
 ├── features/
@@ -40,6 +41,33 @@ tor-website-fingerprinting/
   - Training set: subpage-level Group 4-fold (each subpage appears in only one fold)
 - **Analysis rule**: all analysis and feature selection use the training folds only
 
+### Data Setup
+
+Data files are not included in this repository.
+
+1. Put the raw data in `data/`
+   - Main: `data/open_df.pkl` (`data/closed_df.pkl` is also needed for the analysis notebook)
+   - Extra: `data/extra_credit/open_split_df.pkl`
+2. Run the notebooks below to generate the feature and split files
+   - Main: `features/feature_extraction.ipynb` → `data/features/`
+   - Extra: `extra_credit/feature_extraction.ipynb` → `data/extra_credit/features/`
+3. Load the data with `data_load.py` (from a notebook inside this repository)
+
+```python
+import sys
+from pathlib import Path
+ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "data_load.py").exists())
+sys.path.insert(0, str(ROOT))
+
+from data_load import load_closed, load_open, load_raw, load_ec
+
+X, y, groups, is_test = load_closed()          # closed-world
+X, is_mon, y, groups, is_test = load_open()    # open-world (cut45 features; cut45=False for clean)
+X, y = load_ec()                               # extra credit
+```
+
+See [data/README.md](data/README.md) for the file list, Colab setup, and more examples.
+
 ---
 
 ## Main: Tor Website Fingerprinting
@@ -65,8 +93,8 @@ From these, the features below were removed, leaving **222 features** (`features
 
 **Usage** (`feature_extraction.ipynb`)
 ```python
-open_df = pd.read_pickle("Dataset/raw/open_df.pkl")          # timestamps, directions, labels
-FEAT_FINAL = open("Dataset/features/feature_columns_clean.txt").read().split()
+open_df = load_raw("open")                                     # timestamps, directions, labels
+FEAT_FINAL = feat_path("feature_columns_clean.txt").read_text().split()
 
 x    = extract_final(t, d)               # one trace → 222 features (dict)
 feat = build_table(open_df, cut=0)       # all traces → DataFrame (labels + 222)
@@ -139,7 +167,7 @@ TrafficSliver is a defense that splits the traffic of one visit across multiple 
 **References**
 - (paper list)
 
-**Usage** (`feature_extraction_extra.ipynb`)
+**Usage** (`extra_credit/feature_extraction.ipynb`)
 ```python
 t2, d2 = np.asarray(t[8:], float), np.asarray(d[8:])      # remove the 8-cell setup segment
 f = extract_all_features(t2 - t2[0], d2)                    # one split → 249 features (dict)
@@ -154,8 +182,6 @@ f = extract_all_features(t2 - t2[0], d2)                    # one split → 249 
   - `features_merged_final.pkl` / `.csv`
   - `split_seed42_merged.csv`
   - `feature_list_final.csv`
-  - `drop_log.csv`
-  - `final_config.json`
 
 **Final features (92)** (time is measured after the setup cut; first remaining cell = 0 s)
 
