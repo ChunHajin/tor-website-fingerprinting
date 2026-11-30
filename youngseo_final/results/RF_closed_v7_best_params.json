@@ -1,0 +1,14 @@
+{
+  "extra_features": "burst 길이 원값 20개 (bseq_00~19)",
+  "corr_threshold": 0.99,
+  "rf_params": {
+    "n_estimators": 300,
+    "criterion": "entropy",
+    "max_depth": 20,
+    "min_samples_split": 2,
+    "max_features": "log2",
+    "random_state": 42,
+    "min_samples_leaf": 1,
+    "max_samples": null
+  }
+}

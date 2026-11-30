@@ -1,0 +1,25 @@
+{
+  "extra_features": "burst 길이 원값 20개 (bseq_00~19)",
+  "corr_threshold": 0.99,
+  "adopted_tuning": true,
+  "searched_best": {
+    "max_features": 0.15,
+    "min_samples_leaf": 1,
+    "max_samples": 0.7,
+    "criterion": "gini",
+    "max_depth": 40,
+    "class_weight": null,
+    "n_estimators": 300
+  },
+  "rf_params": {
+    "n_estimators": 300,
+    "criterion": "gini",
+    "max_depth": 40,
+    "min_samples_split": 2,
+    "max_features": 0.15,
+    "random_state": 42,
+    "min_samples_leaf": 1,
+    "max_samples": 0.7,
+    "class_weight": null
+  }
+}
