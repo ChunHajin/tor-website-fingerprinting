@@ -9,6 +9,7 @@
 data/
 ├── open_df.pkl
 ├── closed_df.pkl
+├── mon_standard.pkl
 ├── features/
 └── extra_credit/
     ├── open_split_df.pkl
@@ -111,6 +112,7 @@ is_test, fold = sp["is_test"].values, sp["fold"].values
 |---|---|
 | `open_df.pkl` | 원본 트레이스 29,000개 (mon 19,000 + unmon 10,000): `timestamps`, `directions`, `binary_labels`, `multi_labels` |
 | `closed_df.pkl` | mon 트레이스 19,000개: `timestamps`, `directions`, `labels` |
+| `mon_standard.pkl` | 과제 원본 monitored 트레이스 `{서브페이지 0~949: [방문 20개]}`, 값 = 부호 있는 timestamp (양수 = outgoing). k-NN이 사용 |
 | `extra_credit/open_split_df.pkl` | TrafficSliver 조각 (mon + unmon) |
 | `extra_credit/closed_split_df.pkl` | TrafficSliver 조각 (mon만), `data_analysis`에서만 사용 |
 | `extra_credit/mon_25.zip` | 조각내기 전 원본(`_join.cell`), `data_analysis`에서만 사용 |
