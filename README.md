@@ -40,6 +40,7 @@ tor-website-fingerprinting/
   - Test set: 2 of 10 subpages per site + 20% of unmonitored (Used only for the final evaluation)
   - Training set: subpage-level Group 4-fold (each subpage appears in only one fold). Used for feature analysis and all extra credit models; main model notebooks generate their own Group 5-fold CV on the training set
 - **Analysis rule**: all analysis and feature selection use the training folds only
+- **Environment**: scikit-learn 1.7.2. From 1.8, `StratifiedGroupKFold` assigns different folds, so the main Group 5-fold CV results (all three models) would not reproduce.
 
 ### Data Setup
 
