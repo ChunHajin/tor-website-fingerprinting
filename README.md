@@ -269,11 +269,11 @@ Notebooks: `models/random_forest/closed.ipynb` (closed-world), `models/random_fo
 
 | Scenario | Random Split | Group 5-Fold CV | Final Holdout Test |
 |---|---|---|---|
-| closed | Accuracy 0.942 | Accuracy 0.797 ± 0.022 | Accuracy 0.773 |
-| open-binary | AP 0.963 | AP 0.939 ± 0.008 | AP 0.945 (P≥0.9 recall 0.819) |
-| open-multi | AP 0.939 | AP 0.758 ± 0.030 | AP 0.751 (P≥0.9 recall 0.698) |
+| closed | Accuracy 0.943 | Accuracy 0.798 ± 0.023 | Accuracy 0.772 |
+| open-binary | AP 0.963 | AP 0.939 ± 0.008 | AP 0.945 (P≥0.9 recall 0.810) |
+| open-multi | AP 0.940 | AP 0.757 ± 0.030 | AP 0.750 (P≥0.9 recall 0.697) |
 
-Site accuracy on monitored traces: 0.787 (CV OOF), 0.773 (holdout). Macro F1 is not reported. 1:10 / 1:100 AP and threshold precision / recall / FPR are in the summary cell of the open-world notebook.
+Results are from scikit-learn 1.7.2; other versions change the `StratifiedGroupKFold` fold assignment and the RF results. Site accuracy on monitored traces: 0.786 (CV OOF), 0.772 (holdout). Macro F1 is not reported. 1:10 / 1:100 AP and threshold precision / recall / FPR are in the summary cell of the open-world notebook.
 
 ---
 
@@ -446,9 +446,11 @@ Notebook: `extra_credit/random_forest.ipynb` (closed, open-binary, open-multi)
 
 | Scenario | Random Split | Group 4-Fold CV | Final Holdout Test |
 |---|---|---|---|
-| closed | Accuracy 0.247 | Accuracy 0.196 ± 0.014 | Accuracy 0.200 |
-| open-binary | AP 0.685 | AP 0.667 ± 0.007 | AP 0.663 |
-| open-multi | AP 0.103 | AP 0.067 ± 0.018 | AP 0.058 |
+| closed | Accuracy 0.244 | Accuracy 0.196 ± 0.012 | Accuracy 0.195 |
+| open-binary | AP 0.688 | AP 0.668 ± 0.006 | AP 0.661 |
+| open-multi | AP 0.103 | AP 0.068 ± 0.017 | AP 0.058 |
+
+Results are from scikit-learn 1.7.2; other versions change the RF results.
 
 #### CNN
 
