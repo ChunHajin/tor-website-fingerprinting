@@ -399,13 +399,13 @@ Why a CNN: the split analysis showed that most within-site variation comes from 
 
 | Scenario | Random Split | Group 4-Fold CV | Final Holdout Test |
 |---|---|---|---|
-| closed | – | Accuracy 0.328 | Accuracy 0.354 |
-| open-binary | – | AP 0.779 | AP 0.797 |
-| open-multi | – | AP 0.206 | AP 0.228 |
+| closed | Accuracy 0.435 | Accuracy 0.327 ± 0.010 | Accuracy 0.350 |
+| open-binary | AP 0.817 | AP 0.777 ± 0.004 | AP 0.801 |
+| open-multi | AP 0.324 | AP 0.209 ± 0.013 | AP 0.228 |
 
 | Same site, m visits (holdout test) | m=1 | m=5 | m=20 |
 |---|---|---|---|
-| CNN | 0.354 | 0.645 | 0.768 |
+| CNN | 0.349 | 0.649 | 0.758 |
 | SVM | 0.174 | 0.324 | 0.501 |
 
-Same CNN with the input from prior work: 0.168 (CV). The 50 ms time-bin input alone raised it to 0.245 (CV), and augmentation + ensemble to 0.354 (test).
+Same CNN with the input from prior work: 0.168 (CV). The 50 ms time-bin input alone raised it to 0.245 (CV), and augmentation + ensemble to 0.350 (test).
