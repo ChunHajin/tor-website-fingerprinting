@@ -38,7 +38,7 @@ tor-website-fingerprinting/
 - **Labels**: site index for monitored, −1 for unmonitored
 - **Data split** (seed 42)
   - Test set: 2 of 10 subpages per site + 20% of unmonitored (Used only for the final evaluation)
-  - Training set: subpage-level Group 4-fold (each subpage appears in only one fold)
+  - Training set: subpage-level Group 4-fold (each subpage appears in only one fold). Used for feature analysis and all extra credit models; main model notebooks generate their own Group 5-fold CV on the training set
 - **Analysis rule**: all analysis and feature selection use the training folds only
 
 ### Data Setup
@@ -281,7 +281,7 @@ Site accuracy on monitored traces: 0.787 (CV OOF), 0.773 (holdout). Macro F1 is 
 
 TrafficSliver is a defense that splits the traffic of one visit across multiple paths (5 splits) with random ratios (BWR). We assume the attacker **observes only one split** and identifies the site from it.
 - Monitored: 25 sites
-- Split traces: 22,904 monitored + 22,443 unmonitored
+- Split traces: 22,904 monitored + 22,443 unmonitored (22,640 + 22,196 after dropping splits with ≤ 8 cells)
 
 ### Data Analysis Summary
 
