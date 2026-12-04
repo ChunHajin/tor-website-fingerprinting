@@ -241,21 +241,21 @@ Notebooks: `models/random_forest/closed.ipynb` (closed-world), `models/random_fo
 
 **Final models**
 
-Every model is a pipeline: a correlation filter fit on the training data only (drops a feature if it has |r| ≥ 0.99 with an earlier column), then the RF.
-Burst features (60): signed length (outgoing +, incoming −), duration, and gap to the previous burst for each of the first 20 bursts after a given cell (empty slots: length 0, time −1).
-
 | Scenario | Version | Model |
 |---|---|---|
 | closed | RF-closed-v8 | `features_clean` 222 + burst features 60 (after cell 15). 500 trees, `criterion=entropy`, `max_depth=20`, `max_features=log2` |
 | open-binary | RF-open-v6 | `features_cut45` 222 (NaN → −1) + burst features 60 (after cell 45). 500 trees, `criterion=gini`, `max_depth=None`, `max_features=0.15`. Score = P(monitored) |
-| open-multi | Two stages | Stage 1 = RF-open-v6. Stage 2 = RF-closed-v8 trained on monitored training traces only and applied to **every** evaluation trace. Predicted site = argmax P(site), score = P(monitored) × max P(site) |
+| open-multi | RF-open-v6 + RF-closed-v8 | Two stages. Stage 1 = RF-open-v6. Stage 2 = RF-closed-v8 trained on monitored training traces only and applied to **every** evaluation trace. Predicted site = argmax P(site), score = P(monitored) × max P(site) |
+
+- Pipeline: a correlation filter fit on the training data only (drops a feature if it has \|r\| ≥ 0.99 with an earlier column), then the RF
+- Burst features (60): signed length (outgoing +, incoming −), duration, and gap to the previous burst for each of the first 20 bursts after a given cell (empty slots: length 0, time −1)
 
 **Evaluation**
 
 | Section | Split | Open-world threshold |
 |---|---|---|
 | 1. Random Split | All traces, `train_test_split` stratified by label (seed 42), test 3,800 (closed) / 5,800 (open). The same subpage appears in both train and test, so this is for comparison only | 5-fold `StratifiedKFold` OOF on the random training set |
-| 2. Group 5-Fold CV | Training set only, `StratifiedGroupKFold(5, shuffle=True, random_state=42)`. Groups: closed = subpage; open = subpage for monitored, one group per unmonitored trace | – |
+| 2. Group 5-Fold CV | Training set only, `StratifiedGroupKFold(5, shuffle=True, random_state=42)`. Groups: closed = subpage; open = subpage for monitored, one group per unmonitored trace | – (no threshold metrics in CV) |
 | 3. Final Holdout Test | `split_seed42.csv` (`is_test`), trained on the full training set and evaluated once | Group 5-Fold OOF |
 
 **Metrics** (positive = monitored)
@@ -447,8 +447,8 @@ Notebook: `extra_credit/random_forest.ipynb` (closed, open-binary, open-multi)
 | Scenario | Random Split | Group 4-Fold CV | Final Holdout Test |
 |---|---|---|---|
 | closed | Accuracy 0.247 | Accuracy 0.196 ± 0.014 | Accuracy 0.200 |
-| open-binary | AP 0.685 | AP 0.667 ± 0.007 | AP 0.663 (P≥0.9 recall 0.023) |
-| open-multi | AP 0.103 | AP 0.067 ± 0.018 | AP 0.058 (P≥0.9 recall 0.004) |
+| open-binary | AP 0.685 | AP 0.667 ± 0.007 | AP 0.663 |
+| open-multi | AP 0.103 | AP 0.067 ± 0.018 | AP 0.058 |
 
 #### CNN
 
