@@ -7,6 +7,7 @@
 tor-website-fingerprinting/
 ├── README.md
 ├── .gitignore
+├── requirements.txt
 ├── data_load.py
 ├── data/
 │   └── README.md
@@ -46,14 +47,25 @@ tor-website-fingerprinting/
 
 Data files are not included in this repository.
 
-1. Put the raw data in `data/`
+1. Create the environment and register it as a Jupyter kernel
+
+```bash
+conda create -n wf python=3.12 -y
+conda activate wf
+pip install -r requirements.txt
+python -m ipykernel install --user --name wf --display-name "Python (wf)"
+```
+
+   Select the `Python (wf)` kernel when running the notebooks. NumPy 2 is required: the data `.pkl` files cannot be read with NumPy 1.x. For `extra_credit/cnn.ipynb`, also install `torch`.
+
+2. Put the raw data in `data/`
    - Main: `data/open_df.pkl`, `data/closed_df.pkl` (RF closed-world and the analysis notebook)
    - Original course file: `data/mon_standard.pkl` (k-NN)
    - Extra: `data/extra_credit/open_split_df.pkl`
-2. Run the notebooks below to generate the feature and split files
+3. Run the notebooks below to generate the feature and split files
    - Main: `features/feature_extraction.ipynb` → `data/features/`
    - Extra: `extra_credit/feature_extraction.ipynb` → `data/extra_credit/features/`
-3. Load the data with `data_load.py` (from a notebook inside this repository)
+4. Load the data with `data_load.py` (from a notebook inside this repository)
 
 ```python
 import sys
