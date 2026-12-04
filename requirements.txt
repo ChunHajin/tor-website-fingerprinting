@@ -1,0 +1,11 @@
+# Python 3.12
+numpy>=2
+pandas>=2.2,<3
+scikit-learn==1.7.2
+scipy
+matplotlib
+tqdm
+ipykernel
+
+# extra_credit/cnn.ipynb only
+# torch
