@@ -105,7 +105,11 @@ The task is to identify which website a user visited using only the direction an
 ### Features
 
 **References**
-- k-FP, feature selection papers, WeFDE (paper list)
+- **CUMUL**: A. Panchenko, F. Lanze, A. Zinnen, M. Henze, J. Pennekamp, K. Wehrle, and T. Engel. "Website Fingerprinting at Internet Scale." *NDSS*, 2016.
+- **k-FP**: J. Hayes and G. Danezis. "k-fingerprinting: A Robust Scalable Website Fingerprinting Technique." *USENIX Security Symposium*, 2016.
+- **Wang et al. (k-NN)**: T. Wang, X. Cai, R. Nithyanand, R. Johnson, and I. Goldberg. "Effective Attacks and Provable Defenses for Website Fingerprinting." *USENIX Security Symposium*, 2014.
+- **Yan et al.**: J. Yan and J. Kaur. "Feature Selection for Website Fingerprinting." *Proceedings on Privacy Enhancing Technologies (PoPETs)*, 2018.
+- **Deep Fingerprinting (DF)**: P. Sirinam, M. Imani, M. Juarez, and M. Wright. "Deep Fingerprinting: Undermining Website Fingerprinting Defenses with Deep Learning." *ACM CCS*, 2018.
 
 From these, the features below were removed, leaving **222 features** (`features_clean`):
   - Absolute order features that duplicate trace length (correlation r ≥ 0.99)
@@ -312,7 +316,9 @@ TrafficSliver is a defense that splits the traffic of one visit across multiple 
 ### Features
 
 **References**
-- (paper list)
+- **TrafficSliver**: W. De la Cadena, A. Mitseva, J. Hiller, J. Pennekamp, S. Reuter, J. Filter, T. Engel, K. Wehrle, and A. Panchenko. "TrafficSliver: Fighting Website Fingerprinting Attacks with Traffic Splitting." *ACM CCS*, 2020.
+- **RF / TAM**: M. Shen, K. Ji, Z. Gao, Q. Li, L. Zhu, and K. Xu. "Subverting Website Fingerprinting Defenses with Robust Traffic Representation." *USENIX Security Symposium*, 2023.
+- **Tik-Tok**: M. S. Rahman, P. Sirinam, N. Mathews, K. G. Gangadhara, and M. Wright. "Tik-Tok: The Utility of Packet Timing in Website Fingerprinting Attacks." *Proceedings on Privacy Enhancing Technologies (PoPETs)*, 2020.
 
 **Usage** (`extra_credit/feature_extraction.ipynb`)
 ```python
