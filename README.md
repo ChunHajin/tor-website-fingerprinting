@@ -12,6 +12,7 @@ tor-website-fingerprinting/
 ├── data/
 │   └── README.md
 ├── features/
+│   ├── make_dataframes.ipynb
 │   ├── data_feature_analysis.ipynb
 │   └── feature_extraction.ipynb
 ├── models/
@@ -58,13 +59,19 @@ python -m ipykernel install --user --name wf --display-name "Python (wf)"
 
    Select the `Python (wf)` kernel when running the notebooks. NumPy 2 is required: the data `.pkl` files cannot be read with NumPy 1.x. For `extra_credit/cnn.ipynb`, also install `torch`.
 
-2. Put the raw data in `data/`
-   - Main: `data/open_df.pkl`, `data/closed_df.pkl` (RF closed-world and the analysis notebook)
-   - Original course file: `data/mon_standard.pkl` (k-NN)
-   - Extra: `data/extra_credit/open_split_df.pkl`
-3. Run the notebooks below to generate the feature and split files
-   - Main: `features/feature_extraction.ipynb` → `data/features/`
-   - Extra: `extra_credit/feature_extraction.ipynb` → `data/extra_credit/features/`
+2. Download the data and copy it into `data/` as is
+
+   **Google Drive: [link](https://drive.google.com/drive/folders/1blfhsgBjxAxII0WTYesGSuQGmakLfGDa?usp=sharing)**
+
+   - Original course files: `mon_standard.pkl`, `unmon_standard10.pkl`
+   - DataFrames: `open_df.pkl`, `closed_df.pkl`
+   - Extra credit: `extra_credit/open_split_df.pkl`
+
+   `features/make_dataframes.ipynb` rebuilds `open_df.pkl` and `closed_df.pkl` from the original course files (optional, the Drive already has both).
+
+3. Generate the features (Run All). Feature files are not on the Drive.
+   - `features/feature_extraction.ipynb`: `data/open_df.pkl` → `data/features/`
+   - `extra_credit/feature_extraction.ipynb`: `data/extra_credit/open_split_df.pkl` → `data/extra_credit/features/` (extra credit only)
 4. Load the data with `data_load.py` (from a notebook inside this repository)
 
 ```python
